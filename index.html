@@ -1,0 +1,127 @@
+from pathlib import Path
+import zipfile
+
+base = Path("/mnt/data/DC_AutoCare_Website")
+base.mkdir(exist_ok=True)
+
+(base / "index.html").write_text("""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC AutoCare | Mobile Detailing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>DC AutoCare</h1>
+  <p>Professional Mobile Detailing in Palmdale, CA</p>
+  <a class="button" href="sms:16616090349">Text Dre for a Quote</a>
+</header>
+
+<section>
+  <h2>About Us</h2>
+  <p>DC AutoCare provides professional mobile detailing services. Every vehicle is different, so every detail is customized to your needs.</p>
+</section>
+
+<section>
+  <h2>Services</h2>
+  <ul>
+    <li>Full Interior & Exterior Detail</li>
+    <li>Mobile Car Detailing</li>
+    <li>Interior Deep Cleaning</li>
+    <li>Exterior Wash & Wax</li>
+    <li>Engine Bay Cleaning</li>
+    <li>SUV & Truck Detailing</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p><strong>Dre (Primary Contact)</strong><br>
+  Call/Text: <a href="tel:16616090349">661-609-0349</a></p>
+
+  <p><strong>Caesar</strong><br>
+  Call/Text: <a href="tel:16619924242">661-992-4242</a></p>
+</section>
+
+<section>
+  <h2>Follow Our Work</h2>
+  <p><a href="https://www.instagram.com/dc.autocare/reels/">Instagram</a></p>
+  <p><a href="https://www.tiktok.com/@dcautocare1">TikTok</a></p>
+  <p><a href="https://m.yelp.com/biz/dc-autocare-palmdale">Yelp Reviews</a></p>
+</section>
+
+<footer>
+  <p>© DC AutoCare - Mobile Detailing</p>
+</footer>
+</body>
+</html>
+""")
+
+(base / "style.css").write_text("""* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  padding: 70px 20px;
+  background: #000;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  border-bottom: 2px solid white;
+  padding-bottom: 10px;
+}
+
+li {
+  margin: 10px 0;
+}
+
+a {
+  color: white;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 25px;
+  background: white;
+  color: black;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+}
+""")
+
+zip_path = "/mnt/data/DC_AutoCare_Website.zip"
+with zipfile.ZipFile(zip_path, "w") as z:
+    for f in base.iterdir():
+        z.write(f, f.name)
+
+zip_path
